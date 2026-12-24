@@ -1,7 +1,7 @@
 import XCTest
 
-/// Walks through `/tmp/stage/plan.txt`. Each line is a scene (see `Stage/StageApp.swift`) with a `name`, and
-/// may have a gesture in `do`: `tap:x,y`, `press:x,y,seconds` or
+/// Walks through `/tmp/stage/plan.txt`: what `capture.sh` cannot do alone. Each line is a scene (see
+/// `Stage/StageApp.swift`) with a `name`. `tree` saves the frames of its elements, and `do` is a gesture: `tap:x,y`, `press:x,y,seconds` or
 /// `drag:x1,y1,x2,y2,seconds before,points a second,seconds after`, in points of the screen.
 /// While a gesture lasts, `burst.txt` holds its name: `capture.sh` takes pictures from outside meanwhile.
 @MainActor
@@ -26,8 +26,8 @@ final class Capture: XCTestCase {
                 perform(gesture, in: app)
                 try FileManager.default.removeItem(atPath: folder + "/burst.txt")
                 Thread.sleep(forTimeInterval: values["after"].flatMap(Double.init) ?? 0.8)
+                try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/shots/\(name).png"))
             }
-            try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/shots/\(name).png"))
             if values["tree"] != nil {
                 try app.debugDescription.write(toFile: "\(folder)/shots/\(name).txt", atomically: true, encoding: .utf8)
             }
@@ -36,7 +36,7 @@ final class Capture: XCTestCase {
 
     private func show(_ scene: String) throws {
         try scene.write(toFile: folder + "/scene.txt", atomically: true, encoding: .utf8)
-        let end = Date().addingTimeInterval(15)
+        let end = Date().addingTimeInterval(60)
         while (try? String(contentsOfFile: folder + "/ready.txt", encoding: .utf8)) != scene {
             guard Date() < end else { return XCTFail("the app never showed \(scene)") }
             Thread.sleep(forTimeInterval: 0.03)

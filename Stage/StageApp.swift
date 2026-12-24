@@ -12,6 +12,7 @@ struct StageApp: App {
                 .id(stage.spec.raw)
                 .preferredColorScheme(stage.spec.dark ? .dark : .light)
                 .tint(stage.spec.tint)
+                .statusBarHidden()
         }
     }
 }

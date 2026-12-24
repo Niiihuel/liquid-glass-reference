@@ -100,7 +100,6 @@ struct ControlsScene: View {
                 HStack(spacing: 16) {
                     Button("Bordered") {}.buttonStyle(.bordered)
                     Button("Filled") {}.buttonStyle(.borderedProminent)
-                    ProgressView()
                 }
                 ProgressView(value: 0.4)
                 HStack(spacing: 16) {
