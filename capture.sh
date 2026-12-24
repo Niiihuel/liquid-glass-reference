@@ -34,7 +34,7 @@ show() {
   say "never shown: $1"; return 1
 }
 
-# Two equal pictures in a row: nothing moves any more.
+# Two equal pictures in a row: nothing moves any more. A spinner never stops, and its last picture is as good.
 still() {
   rm -f $stage/last.png
   for _ in $(seq 15); do
@@ -43,7 +43,7 @@ still() {
     cp "out/$1.png" $stage/last.png
     sleep 0.3
   done
-  say "never still: $1"; return 1
+  say "never still: $1"
 }
 
 status=0

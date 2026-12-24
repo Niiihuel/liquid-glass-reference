@@ -1,5 +1,31 @@
 import SwiftUI
 
+extension UIImage {
+    /// `rampx:-38,0` goes from black to white between two distances from the center, and `none` is empty. The level
+    /// that a lens shows at a point says where the ray through that point comes from.
+    static func ramp(_ name: String, bleed: Bool) -> UIImage {
+        let size = bleed ? CGSize(width: 140, height: 100) : CGSize(width: 76, height: 54)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 3
+        format.preferredRange = .standard
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            let parts = name.split(separator: ":").map(String.init)
+            guard parts.count == 2 else { return }
+            let ends = parts[1].split(separator: ",").compactMap { Double($0) }
+            let down = parts[0] == "rampy"
+            let length = down ? size.height : size.width
+            for i in 0..<Int(length * 3) {
+                let from = Double(i) / 3
+                let level = min(max((from + 1.0 / 6 - length / 2 - ends[0]) / (ends[1] - ends[0]), 0), 1)
+                UIColor(red: level, green: level, blue: level, alpha: 1).setFill()
+                context.fill(down ? CGRect(x: 0, y: from, width: size.width, height: 1.0 / 3)
+                    : CGRect(x: from, y: 0, width: 1.0 / 3, height: size.height))
+            }
+        }.withRenderingMode(.alwaysOriginal)
+        return bleed ? image.withAlignmentRectInsets(UIEdgeInsets(top: 35, left: 55, bottom: 35, right: 55)) : image
+    }
+}
+
 /// What lies behind a component. Flat grays give the tone of the glass, steps its blur and its bend, and
 /// `art` something like a real page. Positions are in points from the top left of the screen.
 struct Backdrop: View {

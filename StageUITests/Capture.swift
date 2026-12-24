@@ -4,7 +4,8 @@ import XCTest
 /// `Stage/StageApp.swift`) with a `name`. `tree` saves the frames of its elements, and `do` is a gesture:
 /// `tap:x,y`, `press:x,y,seconds` or `drag:x1,y1,x2,y2,seconds before,points a second,seconds after`, in points of
 /// the screen.
-/// While a gesture lasts, `burst.txt` holds its name: `capture.sh` takes pictures from outside meanwhile.
+/// While a gesture lasts, `burst.txt` holds its name: `capture.sh` takes pictures from outside meanwhile. That slows
+/// the simulator down, so `quiet` leaves the gesture to the video.
 @MainActor
 final class Capture: XCTestCase {
     private let folder = "/tmp/stage"
@@ -23,9 +24,9 @@ final class Capture: XCTestCase {
             guard let name = values["name"] else { continue }
             try show(line)
             if let gesture = values["do"] {
-                try name.write(toFile: folder + "/burst.txt", atomically: true, encoding: .utf8)
+                if values["quiet"] == nil { try name.write(toFile: folder + "/burst.txt", atomically: true, encoding: .utf8) }
                 perform(gesture, in: app)
-                try FileManager.default.removeItem(atPath: folder + "/burst.txt")
+                try? FileManager.default.removeItem(atPath: folder + "/burst.txt")
                 Thread.sleep(forTimeInterval: values["after"].flatMap(Double.init) ?? 0.8)
                 try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/shots/\(name).png"))
             }

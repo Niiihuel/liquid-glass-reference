@@ -14,7 +14,8 @@ struct SceneView: View {
     }
 }
 
-/// `tabs` (1 to 5), `selected`, `search` (a search tab apart), `accessory`, `scroll`, `minimize`.
+/// `tabs` (1 to 5), `selected`, `search` (a search tab apart), `accessory`, `scroll`, `minimize`, and `icon`: a ramp
+/// on the middle tab and nothing on the others (see `UIImage.ramp`), `bleed` to draw it past its place.
 struct TabBarScene: View {
     let spec: Spec
     @State private var selection: Int
@@ -32,7 +33,13 @@ struct TabBarScene: View {
     var body: some View {
         TabView(selection: $selection) {
             ForEach(0..<Int(spec.number("tabs", 5)), id: \.self) { i in
-                Tab(Self.items[i].0, systemImage: Self.items[i].1, value: i) { page }
+                Tab(value: i) { page } label: {
+                    if let icon = spec["icon"] {
+                        Image(uiImage: .ramp(i == 2 ? icon : "none", bleed: spec.flag("bleed")))
+                    } else {
+                        Label(Self.items[i].0, systemImage: Self.items[i].1)
+                    }
+                }
             }
             if spec.flag("search") {
                 Tab(value: 9, role: .search) { page }
