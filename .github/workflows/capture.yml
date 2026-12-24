@@ -1,0 +1,31 @@
+name: capture
+run-name: capture ${{ inputs.plan }}
+on:
+  workflow_dispatch:
+    inputs:
+      plan:
+        description: Name of a file in plans/, without .txt
+        default: tabbar
+      device:
+        description: Name of a simulator
+        default: iPhone 18 Pro
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      PLAN: ${{ inputs.plan }}
+      DEVICE: ${{ inputs.device }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./capture.sh "$PLAN"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ inputs.plan }}
+          path: out
+          retention-days: 1
+          compression-level: 0

@@ -1,0 +1,50 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+		AA0000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2700; LastUpgradeCheck = 2700;
+			TargetAttributes = {AA000000000000000000000B = {CreatedOnToolsVersion = 27.0; }; AA000000000000000000000C = {CreatedOnToolsVersion = 27.0; TestTargetID = AA000000000000000000000B; }; }; };
+			buildConfigurationList = AA0000000000000000000015; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = AA0000000000000000000002;
+			minimizedProjectReferenceProxies = 1; preferredProjectObjectVersion = 77; productRefGroup = AA0000000000000000000003; projectDirPath = ""; projectRoot = "";
+			targets = (AA000000000000000000000B, AA000000000000000000000C); };
+		AA0000000000000000000002 = {isa = PBXGroup; children = (AA0000000000000000000004, AA0000000000000000000005, AA0000000000000000000003); sourceTree = "<group>"; };
+		AA0000000000000000000003 = {isa = PBXGroup; children = (AA0000000000000000000006, AA0000000000000000000007); name = Products; sourceTree = "<group>"; };
+		AA0000000000000000000004 = {isa = PBXFileSystemSynchronizedRootGroup; path = Stage; sourceTree = "<group>"; };
+		AA0000000000000000000005 = {isa = PBXFileSystemSynchronizedRootGroup; path = StageUITests; sourceTree = "<group>"; };
+		AA0000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Stage.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StageUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA000000000000000000000B = {isa = PBXNativeTarget; buildConfigurationList = AA0000000000000000000016; buildPhases = (AA000000000000000000001E, AA000000000000000000001F, AA0000000000000000000020); buildRules = (); dependencies = ();
+			fileSystemSynchronizedGroups = (AA0000000000000000000004); name = Stage; packageProductDependencies = (); productName = Stage; productReference = AA0000000000000000000006;
+			productType = "com.apple.product-type.application"; };
+		AA000000000000000000001E = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AA000000000000000000001F = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AA0000000000000000000020 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AA000000000000000000000C = {isa = PBXNativeTarget; buildConfigurationList = AA0000000000000000000017; buildPhases = (AA0000000000000000000022, AA0000000000000000000023, AA0000000000000000000024); buildRules = (); dependencies = (AA0000000000000000000029);
+			fileSystemSynchronizedGroups = (AA0000000000000000000005); name = StageUITests; packageProductDependencies = (); productName = StageUITests; productReference = AA0000000000000000000007;
+			productType = "com.apple.product-type.bundle.ui-testing"; };
+		AA0000000000000000000022 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AA0000000000000000000023 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AA0000000000000000000024 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		AA0000000000000000000029 = {isa = PBXTargetDependency; target = AA000000000000000000000B; targetProxy = AA000000000000000000002A; };
+		AA000000000000000000002A = {isa = PBXContainerItemProxy; containerPortal = AA0000000000000000000001; proxyType = 1; remoteGlobalIDString = AA000000000000000000000B; remoteInfo = Stage; };
+		AA0000000000000000000015 = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000033); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		AA0000000000000000000033 = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2"; GENERATE_INFOPLIST_FILE = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0;
+			}; name = Debug; };
+		AA0000000000000000000016 = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000034); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		AA0000000000000000000034 = {isa = XCBuildConfiguration; buildSettings = {
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarHidden = YES; INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); PRODUCT_BUNDLE_IDENTIFIER = reference.stage; PRODUCT_NAME = "$(TARGET_NAME)";
+			}; name = Debug; };
+		AA0000000000000000000017 = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000035); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+		AA0000000000000000000035 = {isa = XCBuildConfiguration; buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = reference.stage.tests; PRODUCT_NAME = "$(TARGET_NAME)"; TEST_TARGET_NAME = Stage;
+			}; name = Debug; };
+	};
+	rootObject = AA0000000000000000000001;
+}

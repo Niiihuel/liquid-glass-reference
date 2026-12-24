@@ -1,0 +1,16 @@
+name=art;scene=empty;bg=art
+name=art-dark;scene=empty;bg=art:809,20;dark
+name=tab-light;scene=tabbar;bg=art;tint=F01428;tree
+name=tab-dark;scene=tabbar;bg=art:809,20;tint=F01428;dark;tree
+name=tab-light-white;scene=tabbar;bg=gray:255;tint=F01428
+name=tab-light-236;scene=tabbar;bg=gray:236;tint=F01428
+name=tab-light-128;scene=tabbar;bg=gray:128;tint=F01428
+name=tab-dark-0;scene=tabbar;bg=gray:0;tint=F01428;dark
+name=tab-dark-128;scene=tabbar;bg=gray:128;tint=F01428;dark
+name=tab-search-accessory;scene=tabbar;tabs=4;search;accessory;bg=art;tint=F01428;tree
+name=controls-light;scene=controls;bg=art;tree
+name=controls-dark;scene=controls;bg=art:809,20;dark;tree
+name=controls-light-plain;scene=controls;bg=gray:255
+name=controls-dark-plain;scene=controls;bg=gray:0;dark
+name=tab-press;scene=tabbar;bg=art;tint=F01428;do=press:201,822,2
+name=tab-drag;scene=tabbar;bg=art;tint=F01428;do=drag:132,822,235,822,0.4,200,1.5
