@@ -76,25 +76,38 @@ struct TabBarScene: View {
     }
 }
 
-/// Bare glass: a circle, a capsule, a card and a bar, `clear` or regular.
+/// Bare glass: a circle, a capsule, a card and a bar, `clear` or regular. With `press`, glass that answers to a finger,
+/// from narrow to wide and from low to tall: how much of its size a press adds.
 struct GlassScene: View {
     let spec: Spec
 
     var body: some View {
         ZStack {
             Backdrop(spec.background)
-            piece(Circle(), 60, 120, 44, 44)
-            piece(Capsule(), 240, 120, 160, 44)
-            piece(RoundedRectangle(cornerRadius: 34), 201, 300, 320, 160)
-            piece(Capsule(), 201, 822, 360, 62)
+            if spec.flag("press") {
+                piece(Capsule(), 201, 100, 360, 50)
+                piece(Capsule(), 110, 180, 180, 50)
+                piece(Capsule(), 301, 180, 160, 34)
+                piece(RoundedRectangle(cornerRadius: 26), 110, 320, 180, 160)
+                piece(RoundedRectangle(cornerRadius: 26), 301, 280, 160, 80)
+                piece(Circle(), 250, 370, 36, 36)
+                piece(Circle(), 330, 380, 80, 80)
+                piece(RoundedRectangle(cornerRadius: 34), 201, 560, 360, 220)
+            } else {
+                piece(Circle(), 60, 120, 44, 44)
+                piece(Capsule(), 240, 120, 160, 44)
+                piece(RoundedRectangle(cornerRadius: 34), 201, 300, 320, 160)
+                piece(Capsule(), 201, 822, 360, 62)
+            }
         }
         .ignoresSafeArea()
     }
 
     private func piece(_ shape: some Shape, _ x: Double, _ y: Double, _ width: Double, _ height: Double) -> some View {
-        Color.clear
+        Text(spec.flag("press") ? "A" : "")
             .frame(width: width, height: height)
-            .glassEffect(spec.flag("clear") ? .clear : .regular, in: shape)
+            .contentShape(shape)
+            .glassEffect((spec.flag("clear") ? Glass.clear : .regular).interactive(spec.flag("press")), in: shape)
             .position(x: x, y: y)
     }
 }

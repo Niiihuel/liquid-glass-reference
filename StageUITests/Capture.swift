@@ -3,7 +3,7 @@ import XCTest
 /// Walks through `/tmp/stage/plan.txt`: what `capture.sh` cannot do alone. Each line is a scene (see
 /// `Stage/StageApp.swift`) with a `name`. `tree` saves the frames of its elements, and `do` is a gesture:
 /// `tap:x,y`, `press:x,y,seconds` or `drag:x1,y1,x2,y2,seconds before,points a second,seconds after`, in points of
-/// the screen.
+/// the screen, or several joined by `+`.
 /// While a gesture lasts, `burst.txt` holds its name: `capture.sh` takes pictures from outside meanwhile. That slows
 /// the simulator down, so `quiet` leaves the gesture to the video.
 @MainActor
@@ -25,7 +25,7 @@ final class Capture: XCTestCase {
             try show(line)
             if let gesture = values["do"] {
                 if values["quiet"] == nil { try name.write(toFile: folder + "/burst.txt", atomically: true, encoding: .utf8) }
-                perform(gesture, in: app)
+                for step in gesture.split(separator: "+") { perform(String(step), in: app) }
                 try? FileManager.default.removeItem(atPath: folder + "/burst.txt")
                 Thread.sleep(forTimeInterval: values["after"].flatMap(Double.init) ?? 0.8)
                 try XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "\(folder)/shots/\(name).png"))

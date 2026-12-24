@@ -1,0 +1,57 @@
+# Pressed glass from narrow to wide, and where its light is.
+name=press-360x50;scene=glass;press;bg=gray:255;do=press:201,100,5
+name=press-180x50;scene=glass;press;bg=gray:255;do=press:110,180,5
+name=press-160x34;scene=glass;press;bg=gray:255;do=press:301,180,5
+name=press-180x160;scene=glass;press;bg=gray:255;do=press:110,320,5
+name=press-160x80;scene=glass;press;bg=gray:255;do=press:301,280,5
+name=press-36;scene=glass;press;bg=gray:255;do=press:250,370,5
+name=press-80;scene=glass;press;bg=gray:255;do=press:330,380,5
+name=press-360x220;scene=glass;press;bg=gray:255;do=press:201,560,5
+name=press-end-dark;scene=glass;press;bg=gray:0;dark;do=press:50,100,5
+name=press-corner-dark;scene=glass;press;bg=gray:0;dark;do=press:50,480,5
+name=press-card-dark;scene=glass;press;bg=gray:0;dark;do=press:201,560,5
+# Buttons of every kind.
+name=press-bordered;scene=component;kind=buttons;bg=gray:255;do=press:138,534,5
+name=press-filled;scene=component;kind=buttons;bg=gray:255;do=press:230,534,5
+name=press-plain;scene=component;kind=buttons;bg=gray:255;do=press:292,534,5
+name=press-mini;scene=component;kind=buttons;bg=gray:255;do=press:115,250,5
+name=press-regular;scene=component;kind=buttons;bg=gray:255;do=press:105,345,5
+name=press-tint;scene=component;kind=buttons;bg=gray:255;do=press:120,587,5
+name=press-clear;scene=component;kind=buttons;bg=gray:255;do=press:191,587,5
+name=press-merged;scene=component;kind=buttons;bg=gray:255;do=press:255,644,5
+name=press-bordered-dark;scene=component;kind=buttons;bg=gray:0;dark;do=press:138,534,5
+name=press-filled-dark;scene=component;kind=buttons;bg=gray:0;dark;do=press:230,534,5
+name=press-plain-dark;scene=component;kind=buttons;bg=gray:0;dark;do=press:292,534,5
+name=press-merged-dark;scene=component;kind=buttons;bg=gray:0;dark;do=press:255,644,5
+# Bar buttons, rows and the choices of panels.
+name=press-bar-share;scene=component;kind=toolbar;bg=gray:255;do=press:252,84,5
+name=press-bar-close;scene=component;kind=toolbar;bg=gray:255;do=press:38,84,5
+name=press-bar-edit;scene=component;kind=toolbar;bg=gray:255;do=press:342,822,5
+name=press-bar-share-dark;scene=component;kind=toolbar;bg=gray:0;dark;do=press:252,84,5
+name=press-alert;scene=component;kind=alert;bg=gray:255;do=press:127,487,5
+name=press-alert-delete;scene=component;kind=alert;bg=gray:255;do=press:275,487,5
+name=press-alert-dark;scene=component;kind=alert;bg=gray:0;dark;do=press:127,487,5
+name=press-dialog;scene=component;kind=dialog;bg=gray:255;do=press:201,269,5
+name=press-row;scene=component;kind=form;bg=gray:255;do=press:201,338,5
+name=press-row-dark;scene=component;kind=form;bg=gray:0;dark;do=press:201,338,5
+name=press-sheet-row;scene=component;kind=sheet;bg=gray:255;do=press:201,540,5
+name=press-menu-row;scene=component;kind=menu;bg=gray:255;do=tap:60,200+press:160,241,5
+name=press-menu-row-dark;scene=component;kind=menu;bg=gray:0;dark;do=tap:60,200+press:160,241,5
+# The same in motion, for the video.
+name=film-press-wide;scene=glass;press;bg=gray:255;quiet;do=press:201,100,0.8;after=1.2
+name=film-press-card;scene=glass;press;bg=gray:0;dark;quiet;do=drag:80,500,320,620,0.4,300,0.6;after=1.2
+name=film-bordered;scene=component;kind=buttons;bg=gray:255;quiet;do=press:138,534,0.6;after=1
+name=film-filled;scene=component;kind=buttons;bg=gray:255;quiet;do=press:230,534,0.6;after=1
+name=film-plain;scene=component;kind=buttons;bg=gray:255;quiet;do=press:292,534,0.6;after=1
+name=film-bar;scene=component;kind=toolbar;bg=gray:255;quiet;do=press:252,84,0.8;after=1.2
+name=film-push;scene=component;kind=push;bg=gray:200;quiet;do=tap:201,437;after=1.5
+name=film-push-back;scene=component;kind=push;bg=gray:200;quiet;do=tap:201,437+tap:38,84;after=1.5
+name=film-push-swipe;scene=component;kind=push;bg=gray:200;quiet;do=tap:201,437+drag:2,400,330,400,0.05,400,0.05;after=1.5
+name=film-push-half;scene=component;kind=push;bg=gray:200;quiet;do=tap:201,437+drag:2,400,150,400,0.05,300,1;after=1.5
+name=film-alert;scene=component;kind=alert;bg=gray:200;quiet;do=tap:127,487;after=1.2
+name=film-dialog;scene=component;kind=dialog;bg=gray:200;quiet;do=tap:201,269+tap:201,451;after=1.5
+name=film-sheet-up;scene=component;kind=sheet;bg=gray:200;quiet;do=drag:201,455,201,150,0.05,500,0.2;after=1.2
+name=film-sheet-down;scene=component;kind=sheet;bg=gray:200;quiet;do=drag:201,455,201,860,0.05,600,0.1;after=1.2
+name=film-menu;scene=component;kind=menu;bg=gray:200;quiet;do=tap:60,200+tap:300,700;after=1.2
+name=film-menu-row;scene=component;kind=menu;bg=gray:200;quiet;do=tap:60,200+tap:160,346;after=1.2
+name=film-context;scene=component;kind=menu;bg=gray:200;quiet;do=press:201,480,1.2+tap:60,800;after=1.2
