@@ -1,8 +1,9 @@
 import XCTest
 
 /// Walks through `/tmp/stage/plan.txt`: what `capture.sh` cannot do alone. Each line is a scene (see
-/// `Stage/StageApp.swift`) with a `name`. `tree` saves the frames of its elements, and `do` is a gesture: `tap:x,y`, `press:x,y,seconds` or
-/// `drag:x1,y1,x2,y2,seconds before,points a second,seconds after`, in points of the screen.
+/// `Stage/StageApp.swift`) with a `name`. `tree` saves the frames of its elements, and `do` is a gesture:
+/// `tap:x,y`, `press:x,y,seconds` or `drag:x1,y1,x2,y2,seconds before,points a second,seconds after`, in points of
+/// the screen.
 /// While a gesture lasts, `burst.txt` holds its name: `capture.sh` takes pictures from outside meanwhile.
 @MainActor
 final class Capture: XCTestCase {

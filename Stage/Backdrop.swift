@@ -28,6 +28,18 @@ struct Backdrop: View {
         case "stepx": // x, level before, level after
             fill(all, Color(level: n(2, 255)))
             fill(CGRect(x: 0, y: 0, width: n(0, 0), height: size.height), Color(level: n(1, 0)))
+        case "rampy": // y, level there, second y, level there. Blur leaves a ramp as it is, so it shows the bend alone.
+            let pixel = 1.0 / 3
+            for y in stride(from: 0, to: size.height, by: pixel) {
+                let t = min(max((y + pixel / 2 - n(0, 0)) / (n(2, 874) - n(0, 0)), 0), 1)
+                fill(CGRect(x: 0, y: y, width: size.width, height: pixel), Color(level: n(1, 0) + (n(3, 255) - n(1, 0)) * t))
+            }
+        case "rampx":
+            let pixel = 1.0 / 3
+            for x in stride(from: 0, to: size.width, by: pixel) {
+                let t = min(max((x + pixel / 2 - n(0, 0)) / (n(2, 402) - n(0, 0)), 0), 1)
+                fill(CGRect(x: x, y: 0, width: pixel, height: size.height), Color(level: n(1, 0) + (n(3, 255) - n(1, 0)) * t))
+            }
         case "lines": // period, thickness, line level, ground level
             fill(all, Color(level: n(3, 255)))
             for y in stride(from: 0, to: size.height, by: n(0, 8)) {

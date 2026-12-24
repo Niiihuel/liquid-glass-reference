@@ -23,7 +23,7 @@ xcrun simctl bootstatus "$udid" >/dev/null
 xcrun simctl install "$udid" build/Build/Products/Debug-iphonesimulator/Stage.app
 xcrun simctl launch "$udid" reference.stage >/dev/null
 say booted
-ps -Aro %cpu,comm | head -16 > out/busy.txt
+ps -Aro %cpu,comm | sed -n 1,16p > out/busy.txt # Not head: it would break the pipe, and pipefail the script.
 
 show() {
   printf '%s' "$1" > $stage/scene.new && mv $stage/scene.new $stage/scene.txt

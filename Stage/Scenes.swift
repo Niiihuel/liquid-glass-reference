@@ -7,6 +7,7 @@ struct SceneView: View {
         switch spec["scene"] ?? "empty" {
         case "tabbar": TabBarScene(spec: spec)
         case "controls": ControlsScene(spec: spec)
+        case "glass": GlassScene(spec: spec)
         default: Backdrop(spec.background)
         }
     }
@@ -64,6 +65,29 @@ struct TabBarScene: View {
         } else {
             Backdrop(spec.background)
         }
+    }
+}
+
+/// Bare glass: a circle, a capsule, a card and a bar, `clear` or regular.
+struct GlassScene: View {
+    let spec: Spec
+
+    var body: some View {
+        ZStack {
+            Backdrop(spec.background)
+            piece(Circle(), 60, 120, 44, 44)
+            piece(Capsule(), 240, 120, 160, 44)
+            piece(RoundedRectangle(cornerRadius: 34), 201, 300, 320, 160)
+            piece(Capsule(), 201, 822, 360, 62)
+        }
+        .ignoresSafeArea()
+    }
+
+    private func piece(_ shape: some Shape, _ x: Double, _ y: Double, _ width: Double, _ height: Double) -> some View {
+        Color.clear
+            .frame(width: width, height: height)
+            .glassEffect(spec.flag("clear") ? .clear : .regular, in: shape)
+            .position(x: x, y: y)
     }
 }
 
