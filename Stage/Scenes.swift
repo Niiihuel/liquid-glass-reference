@@ -8,6 +8,7 @@ struct SceneView: View {
         case "tabbar": TabBarScene(spec: spec)
         case "controls": ControlsScene(spec: spec)
         case "glass": GlassScene(spec: spec)
+        case "component": ComponentScene(spec: spec)
         default: Backdrop(spec.background)
         }
     }
