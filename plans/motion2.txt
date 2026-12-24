@@ -1,0 +1,20 @@
+# More gestures for the video: a finger that lands beside the middle of a tab, that leaves the bar, and that pulls it far.
+name=bar-press-beside;scene=tabbar;selected=0;tint=F01428;bg=gray:255;quiet;do=press:185,822,1.2;after=1.2
+name=bar-press-beside-drag;scene=tabbar;selected=0;tint=F01428;bg=gray:255;quiet;do=drag:185,822,245,822,0.8,150,0.8;after=1.2
+name=bar-leave-side;scene=tabbar;selected=2;tint=F01428;bg=gray:255;quiet;do=drag:201,822,110,700,0.4,300,1.2;after=1.2
+name=bar-leave-near;scene=tabbar;selected=2;tint=F01428;bg=gray:255;quiet;do=drag:201,822,110,770,0.4,300,1.2;after=1.2
+name=bar-pull-up;scene=tabbar;selected=2;tint=F01428;bg=gray:255;quiet;do=drag:201,822,201,500,0.4,600,1.0;after=1.2
+name=bar-drag-left;scene=tabbar;selected=4;tint=F01428;bg=gray:255;quiet;do=drag:338,822,201,822,0.4,900,0.8;after=1.2
+name=bar-drag-right;scene=tabbar;selected=0;tint=F01428;bg=gray:255;quiet;do=drag:63,822,201,822,0.4,500,0.8;after=1.2
+name=bar-tap-middle;scene=tabbar;selected=0;tint=F01428;bg=gray:255;quiet;do=tap:201,822;after=1.2
+name=ctl-segment-tap;scene=controls;bg=gray:255;quiet;do=tap:319,381;after=1.2
+name=ctl-segment-drag;scene=controls;bg=gray:255;quiet;do=drag:83,381,319,381,0.3,300,0.4;after=1.2
+name=ctl-slider-drag;scene=controls;bg=gray:255;quiet;do=drag:201,320,330,320,0.3,200,0.4;after=1.2
+name=ctl-slider-fast;scene=controls;bg=gray:255;quiet;do=drag:201,320,60,320,0.1,900,0;after=1.2
+name=ctl-button-press;scene=controls;bg=gray:255;quiet;do=press:101,452,1;after=1.2
+name=ctl-button-pull;scene=controls;bg=gray:255;quiet;do=drag:101,452,101,560,0.4,300,0.8;after=1.2
+name=ctl-button-side;scene=controls;bg=gray:255;quiet;do=drag:101,452,200,452,0.4,300,0.8;after=1.2
+name=ctl-circle-press;scene=controls;bg=gray:255;quiet;do=press:317,452,1;after=1.2
+name=menu-open;scene=component;kind=menu;bg=gray:236;quiet;do=tap:60,200;after=1.5
+name=search-open;scene=tabbar;tabs=4;search;bg=gray:236;quiet;do=tap:350,822;after=1.5
+name=minimize;scene=tabbar;scroll;minimize;quiet;do=drag:201,600,201,300,0.05,900,0;after=1.5
