@@ -1,0 +1,4 @@
+# The video player and the player of the lock screen on an iPad.
+name=pad-inline;scene=player;kind=inline;width=960;height=540;source=stream;paused;at=60;settle=12;quiet;do=snap:rest+tap:516,688+wait:0.8+snap:controls
+name=pad-full;scene=player;kind=full;source=stream;paused;at=60;settle=12;quiet;do=tap:516,300+wait:0.8+snap:controls+turn:left+wait:2+snap:wide+turn:up+wait:2
+name=pad-lock;scene=nowplaying;bg=art;settle=4;quiet;do=lock:+wait:2+wake:+wait:2+snap:awake+turn:left+wait:2+snap:wide+turn:up+wait:2+home:+wait:1+back:+wait:1

@@ -9,8 +9,9 @@ say() { echo "$(date +%T) load$(sysctl -n vm.loadavg | tr -d '{}')| $*" | tee -a
 
 udid=$(xcrun simctl list devices available --json | python3 -c '
 import json, sys
-found = [d["udid"] for r, ds in json.load(sys.stdin)["devices"].items() if r.endswith(sys.argv[2]) for d in ds if d["name"] == sys.argv[1]]
-print(found[0])' "${DEVICE:-iPhone 18 Pro}" "${RUNTIME:-iOS-27-2}")
+# The start of a name is enough: "iPad Pro 13-inch".
+found = [(len(d["name"]), d["udid"]) for r, ds in json.load(sys.stdin)["devices"].items() if r.endswith(sys.argv[2]) for d in ds if d["name"].startswith(sys.argv[1])]
+print(min(found)[1])' "${DEVICE:-iPhone 18 Pro}" "${RUNTIME:-iOS-27-2}")
 { sw_vers; xcodebuild -version; echo "${DEVICE:-iPhone 18 Pro} ${RUNTIME:-iOS-27-2}"; } > out/machine.txt
 
 # A booted simulator overloads this machine, so the build comes first (actions/runner-images#15553).
