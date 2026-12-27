@@ -9,6 +9,8 @@ struct SceneView: View {
         case "controls": ControlsScene(spec: spec)
         case "glass": GlassScene(spec: spec)
         case "component": ComponentScene(spec: spec)
+        case "player": PlayerScene(spec: spec)
+        case "nowplaying": NowPlayingScene(spec: spec)
         default: Backdrop(spec.background)
         }
     }

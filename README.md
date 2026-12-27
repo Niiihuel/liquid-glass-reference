@@ -3,7 +3,8 @@
 Lossless pictures of the stock iOS 27 components, to compare a reimplementation of Liquid Glass with the original.
 
 A small app shows one component at a time over a background that is known to the pixel, and a UI test takes the
-pictures in the iOS simulator of a GitHub runner. No Mac is needed, and nothing but public API is used.
+pictures in the iOS simulator of a GitHub runner. No Mac is needed, and nothing but public API is used, except to lock
+the phone.
 
 ```sh
 gh workflow run capture -f plan=tabbar     # any file of plans/

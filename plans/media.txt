@@ -1,0 +1,8 @@
+# The video player and the player of the lock screen: what they show, and what each button opens.
+name=inline;scene=player;kind=inline;paused;at=42;bg=art;settle=5;quiet;do=snap:rest+tap:201,437+wait:0.8+snap:controls
+name=inline-playing;scene=player;kind=inline;at=42;bg=art;settle=5;quiet;do=tap:201,350+wait:0.8+snap:controls+wait:5+snap:hidden
+name=full;scene=player;kind=full;paused;at=42;bg=art;settle=6;quiet;do=snap:rest+tap:201,300+wait:0.8+snap:controls+turn:left+wait:2+snap:wide+tap:300,120+wait:0.8+snap:wide2+turn:up+wait:2
+name=stream;scene=player;kind=full;source=stream;paused;at=60;settle=12;quiet;do=snap:rest+tap:201,300+wait:1+snap:controls+turn:left+wait:2+snap:wide+turn:up+wait:2
+name=lock;scene=nowplaying;bg=art;settle=4;quiet;do=drag:201,2,201,600,0.1,900,0.2+wait:1.5+snap:cover+home:+wait:1+lock:+wait:2+wake:+wait:2+snap:awake+wait:10+snap:later+home:+wait:1+back:+wait:1
+name=lock-podcast;scene=nowplaying;kind=podcast;bg=art;settle=4;quiet;do=lock:+wait:2+wake:+wait:2+snap:awake+home:+wait:1+back:+wait:1
+name=lock-live;scene=nowplaying;kind=live;bg=art;settle=4;quiet;do=lock:+wait:2+wake:+wait:2+snap:awake+home:+wait:1+back:+wait:1

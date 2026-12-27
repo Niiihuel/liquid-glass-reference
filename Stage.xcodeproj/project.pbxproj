@@ -38,7 +38,7 @@
 		AA0000000000000000000016 = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000034); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
 		AA0000000000000000000034 = {isa = XCBuildConfiguration; buildSettings = {
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UIStatusBarHidden = YES; INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_FILE = "Stage-Info.plist"; INFOPLIST_KEY_UIStatusBarHidden = YES; INFOPLIST_KEY_UIRequiresFullScreen = YES;
 				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks"); PRODUCT_BUNDLE_IDENTIFIER = reference.stage; PRODUCT_NAME = "$(TARGET_NAME)";
 			}; name = Debug; };
 		AA0000000000000000000017 = {isa = XCConfigurationList; buildConfigurations = (AA0000000000000000000035); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
