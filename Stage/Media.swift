@@ -54,8 +54,9 @@ private struct PlayerPresenter: UIViewControllerRepresentable {
 
 @MainActor
 enum Media {
+    static let stream = URL(string: "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8")!
+
     static func player(_ spec: Spec) -> AVPlayerViewController {
-        let stream = URL(string: "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8")!
         let player = AVPlayer(url: spec["source"] == "stream" ? stream : still(spec.background))
         player.seek(to: CMTime(seconds: spec.number("at", 0), preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
         let controller = AVPlayerViewController()
@@ -114,16 +115,47 @@ struct NowPlayingScene: View {
 final class NowPlaying {
     static let shared = NowPlaying()
     private var audio: AVAudioPlayer?
+    private var video: (AVPlayer, MPNowPlayingSession)?
+
+    /// What happened, beside the pictures: a simulator has no sound to hear.
+    private func note(_ text: String) {
+        let path = StageModel.folder + "/shots/nowplaying.txt"
+        let before = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+        try? (before + "\(Date()) \(text)\n").write(toFile: path, atomically: true, encoding: .utf8)
+    }
+
+    /// `source=stream` lets a player publish what it plays by itself.
+    private func startStream() {
+        let item = AVPlayerItem(url: Media.stream)
+        let player = AVPlayer(playerItem: item)
+        let session = MPNowPlayingSession(players: [player])
+        session.automaticallyPublishesNowPlayingInfo = true
+        session.becomeActiveIfPossible { active in Task { @MainActor in self.note("session active: \(active)") } }
+        video = (player, session)
+        player.play()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6) {
+            self.note("stream at \(player.currentTime().seconds), rate \(player.rate), \(player.timeControlStatus.rawValue), \(String(describing: item.error)), info \(String(describing: session.nowPlayingInfoCenter.nowPlayingInfo))")
+        }
+    }
 
     func start(_ spec: Spec) {
+        video?.0.pause()
+        video = nil
+        let route = AVAudioSession.sharedInstance().currentRoute.outputs.map(\.portType.rawValue)
+        note("\(spec.raw): outputs \(route)")
+        if spec["source"] == "stream" {
+            try? AVAudioSession.sharedInstance().setCategory(.playback)
+            return startStream()
+        }
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback)
             try AVAudioSession.sharedInstance().setActive(true)
             audio = try AVAudioPlayer(data: Self.tone(seconds: 217))
-        } catch { return NSLog("now playing: \(error)") }
+        } catch { return note("failed: \(error)") }
         audio?.numberOfLoops = -1
         audio?.play()
-        NSLog("now playing: \(audio?.isPlaying == true)")
+        note("playing: \(audio?.isPlaying == true)")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { self.note("after 3 s at \(self.audio?.currentTime ?? -1), \(self.audio?.isPlaying == true)") }
 
         let commands = MPRemoteCommandCenter.shared()
         let podcast = spec["kind"] == "podcast", live = spec["kind"] == "live"

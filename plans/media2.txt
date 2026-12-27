@@ -1,0 +1,10 @@
+# What the player's buttons open, its bar under a finger, and why the lock screen shows no player.
+name=wide;scene=player;kind=full;source=stream;paused;at=60;settle=14;quiet;do=turn:left+wait:2+snap:rest+touch:AVPlaybackSpeedControl+wait:1.2+snap:speed+tap:437,60+wait:1+touch:Legible+wait:1.2+snap:subtitles+tap:437,60+wait:1+touch:Mute+wait:1+snap:volume+touch:AirPlay+wait:2+snap:airplay+turn:up+wait:2
+name=tall;scene=player;kind=full;source=stream;paused;at=90;settle=14;quiet;do=snap:rest+touch:Overflow+wait:1.2+snap:more+tap:201,200+wait:1+drag:120,818,250,818,0.3,300,0.1+wait:0.2+snap:dragged
+name=scrub;scene=player;kind=full;source=stream;paused;at=120;settle=14;do=drag:120,818,250,818,1.2,120,2
+name=scrub-inline;scene=player;kind=inline;bg=art;at=20;paused;settle=8;do=drag:110,526,220,526,1.2,120,2
+name=press-play;scene=player;kind=full;bg=art;at=20;paused;settle=8;do=press:201,437,1.5
+name=playing;scene=player;kind=full;source=stream;at=30;settle=14;quiet;do=tap:201,200+wait:4+tap:201,200+wait:5+snap:hidden
+name=double;scene=player;kind=full;source=stream;at=30;paused;settle=14;quiet;do=turn:left+wait:2+tap:437,60+tap:437,60+wait:1.5+snap:zoomed+turn:up+wait:2
+name=cc;scene=nowplaying;bg=art;settle=6;quiet;do=drag:385,3,385,500,0.1,900,0.2+wait:2+snap:center+home:+wait:1+back:+wait:1+lock:+wait:2+wake:+wait:3+snap:awake+home:+wait:1+back:+wait:1
+name=cc-stream;scene=nowplaying;source=stream;bg=art;settle=12;quiet;do=drag:385,3,385,500,0.1,900,0.2+wait:2+snap:center+home:+wait:1+back:+wait:1+lock:+wait:2+wake:+wait:3+snap:awake+home:+wait:1+back:+wait:1
