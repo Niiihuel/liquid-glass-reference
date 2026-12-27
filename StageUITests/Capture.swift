@@ -6,6 +6,7 @@ import XCTest
 /// the screen, or several joined by `+`. Others: `wait:seconds`, `touch:label` taps an element by its label or
 /// identifier, `snap:suffix` keeps a picture and the elements of the application and of the system, `turn:left` or
 /// `turn:up` rotates, `lock:`, `wake:` and `home:` press the buttons (locking has no public API), and `back:` returns.
+/// `fresh` starts the application again, for what a scene before may have left open.
 /// While a gesture lasts, `burst.txt` holds its name: `capture.sh` takes pictures from outside meanwhile. That slows
 /// the simulator down, so `quiet` leaves the gesture to the video.
 @MainActor
@@ -24,6 +25,12 @@ final class Capture: XCTestCase {
                 values[parts[0]] = parts.count == 2 ? parts[1] : "1"
             }
             guard let name = values["name"] else { continue }
+            if values["fresh"] != nil {
+                app.terminate()
+                try? FileManager.default.removeItem(atPath: folder + "/ready.txt")
+                try line.write(toFile: folder + "/scene.txt", atomically: true, encoding: .utf8)
+                app.launch()
+            }
             try show(line)
             if let gesture = values["do"] {
                 if values["quiet"] == nil { try name.write(toFile: folder + "/burst.txt", atomically: true, encoding: .utf8) }

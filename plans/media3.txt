@@ -1,0 +1,10 @@
+# What was still under the player of another scene in media2: each of these starts the application again.
+name=tall;fresh;scene=player;kind=full;source=stream;paused;at=90;settle=14;quiet;do=tap:201,200+wait:1+snap:rest+touch:Overflow+wait:1.2+snap:more+tap:201,200+wait:1+snap:closed
+name=scrub;fresh;scene=player;kind=full;source=stream;paused;at=120;settle=14;quiet;do=snap:rest+drag:150,818,280,818,1.2,120,2+snap:after
+name=scrub-inline;fresh;scene=player;kind=inline;bg=art;at=20;paused;settle=8;quiet;do=snap:rest+drag:110,526,220,526,1.2,120,2+snap:after
+name=press-play;fresh;scene=player;kind=full;bg=art;at=20;paused;settle=8;quiet;do=snap:rest+press:201,437,1.5
+name=playing;fresh;scene=player;kind=full;source=stream;at=30;settle=14;quiet;do=tap:201,200+wait:8+snap:hidden
+name=double;fresh;scene=player;kind=full;source=stream;at=30;paused;settle=14;quiet;do=turn:left+wait:2+tap:437,60+tap:437,60+wait:1.5+snap:zoomed+turn:up+wait:2
+name=dismiss;fresh;scene=player;kind=full;bg=art;at=20;paused;settle=8;quiet;do=drag:201,300,240,560,0.1,500,1+wait:1
+name=cc;fresh;scene=nowplaying;bg=art;settle=6;quiet;do=drag:385,3,385,500,0.1,900,0.2+wait:2+snap:center+home:+wait:1+back:+wait:1+lock:+wait:2+wake:+wait:3+snap:awake+home:+wait:1+back:+wait:1
+name=cc-stream;fresh;scene=nowplaying;source=stream;bg=art;settle=12;quiet;do=lock:+wait:2+wake:+wait:3+snap:awake+home:+wait:1+back:+wait:1
